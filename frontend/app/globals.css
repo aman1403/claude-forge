@@ -1,0 +1,336 @@
+@import "tailwindcss";
+
+/* ─── Bespoke Design System ─────────────────────────────────────────────── */
+
+@font-face {
+  font-family: "DM Sans";
+  src: local("DM Sans");
+}
+
+@font-face {
+  font-family: "DM Mono";
+  src: local("DM Mono");
+}
+
+:root {
+  /* Core palette — teal accent, severity via opacity/desaturation */
+  --bspk-bg: #0d1117;
+  --bspk-surface: #161b22;
+  --bspk-surface2: #1c2128;
+  --bspk-border: rgba(255, 255, 255, 0.07);
+  --bspk-teal: #2dd4bf;
+  --bspk-text: #e2e8f0;
+  --bspk-muted: #64748b;
+  --bspk-dim: #374151;
+
+  /* Priority — monochromatic severity */
+  --bspk-critical-bar: #e2e8f0;
+  --bspk-critical-glow: rgba(226, 232, 240, 0.06);
+  --bspk-high-bar: #94a3b8;
+  --bspk-medium-bar: #334155;
+  --bspk-low-bar: #1e293b;
+
+  /* Type badges — teal family, tint/opacity */
+  --bspk-alert-fg: #2dd4bf;
+  --bspk-alert-bg: rgba(45, 212, 191, 0.10);
+  --bspk-task-fg: #94a3b8;
+  --bspk-task-bg: rgba(148, 163, 184, 0.08);
+  --bspk-reminder-fg: #94a3b8;
+  --bspk-reminder-bg: rgba(148, 163, 184, 0.08);
+  --bspk-news-fg: #64748b;
+  --bspk-news-bg: rgba(100, 116, 139, 0.08);
+
+  /* Alert subtypes — teal family, differentiated by opacity */
+  --bspk-trade-fg: #2dd4bf;
+  --bspk-trade-bg: rgba(45, 212, 191, 0.10);
+  --bspk-compliance-fg: #94a3b8;
+  --bspk-compliance-bg: rgba(148, 163, 184, 0.10);
+  --bspk-perf-fg: #64748b;
+  --bspk-perf-bg: rgba(100, 116, 139, 0.10);
+
+  /* Fonts */
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", "Fira Mono", monospace;
+}
+
+@theme inline {
+  --color-background: var(--bspk-bg);
+  --color-foreground: var(--bspk-text);
+  --color-bspk-bg: var(--bspk-bg);
+  --color-bspk-surface: var(--bspk-surface);
+  --color-bspk-surface2: var(--bspk-surface2);
+  --color-bspk-border: var(--bspk-border);
+  --color-bspk-teal: var(--bspk-teal);
+  --color-bspk-text: var(--bspk-text);
+  --color-bspk-muted: var(--bspk-muted);
+  --color-bspk-dim: var(--bspk-dim);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  background: var(--bspk-bg);
+  color: var(--bspk-text);
+  font-family: var(--font-sans);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bspk-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bspk-dim);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bspk-muted);
+}
+
+/* ─── Markdown Prose — Bespoke palette ──────────────────────────────────── */
+
+.prose-bespoke {
+  line-height: 1.7;
+}
+
+.prose-bespoke h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--bspk-text);
+  margin: 1.25rem 0 0.75rem;
+}
+
+.prose-bespoke h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--bspk-text);
+  margin: 1.25rem 0 0.5rem;
+}
+
+.prose-bespoke h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--bspk-text);
+  margin: 1rem 0 0.5rem;
+}
+
+.prose-bespoke p {
+  margin: 0.5rem 0;
+}
+
+.prose-bespoke strong {
+  color: var(--bspk-text);
+  font-weight: 600;
+}
+
+.prose-bespoke em {
+  color: var(--bspk-muted);
+  font-style: italic;
+}
+
+.prose-bespoke a {
+  color: var(--bspk-teal);
+  text-decoration: none;
+}
+
+.prose-bespoke a:hover {
+  text-decoration: underline;
+}
+
+.prose-bespoke hr {
+  border: none;
+  border-top: 1px solid var(--bspk-border);
+  margin: 1rem 0;
+}
+
+/* Lists */
+.prose-bespoke ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin: 0.5rem 0;
+}
+
+.prose-bespoke ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+  margin: 0.5rem 0;
+}
+
+.prose-bespoke li {
+  margin: 0.25rem 0;
+  color: var(--bspk-text);
+}
+
+.prose-bespoke li::marker {
+  color: var(--bspk-muted);
+}
+
+/* Tables */
+.prose-bespoke table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.85rem;
+}
+
+.prose-bespoke thead th {
+  background: var(--bspk-surface2);
+  color: var(--bspk-text);
+  font-weight: 600;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--bspk-border);
+}
+
+.prose-bespoke tbody td {
+  padding: 0.4rem 0.75rem;
+  border-bottom: 1px solid var(--bspk-border);
+  color: var(--bspk-text);
+}
+
+.prose-bespoke tbody tr:hover {
+  background: rgba(45, 212, 191, 0.03);
+}
+
+/* Inline code */
+.prose-bespoke code {
+  background: var(--bspk-surface2);
+  color: var(--bspk-teal);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+/* Code blocks */
+.prose-bespoke pre {
+  background: var(--bspk-surface2);
+  border: 1px solid var(--bspk-border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+}
+
+.prose-bespoke pre code {
+  background: none;
+  padding: 0;
+  color: var(--bspk-text);
+  font-size: 0.85rem;
+}
+
+/* Blockquote */
+.prose-bespoke blockquote {
+  border-left: 3px solid var(--bspk-teal);
+  padding-left: 1rem;
+  margin: 0.75rem 0;
+  color: var(--bspk-muted);
+}
+
+/* ─── Sidebar ──────────────────────────────────────────────────────────── */
+
+.bspk-sidebar {
+  background: var(--bspk-surface);
+  border-right: 1px solid var(--bspk-border);
+}
+
+.bspk-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--bspk-muted);
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+}
+
+.bspk-nav-item:hover {
+  color: var(--bspk-text);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.bspk-nav-item-active {
+  color: var(--bspk-teal) !important;
+  background: rgba(45, 212, 191, 0.08);
+  border-color: rgba(45, 212, 191, 0.25);
+}
+
+/* ─── Input Focus Glow ─────────────────────────────────────────────────── */
+
+.bspk-input-glow {
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.bspk-input-glow:focus-within {
+  box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.12);
+  border-color: rgba(45, 212, 191, 0.3) !important;
+}
+
+/* ─── Thinking Dots Animation ──────────────────────────────────────────── */
+
+@keyframes bspk-dot {
+  0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1); }
+}
+
+.bspk-thinking-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bspk-teal);
+  animation: bspk-dot 1.2s ease-in-out infinite;
+}
+
+.bspk-thinking-dot:nth-child(1) { animation-delay: 0s; }
+.bspk-thinking-dot:nth-child(2) { animation-delay: 0.15s; }
+.bspk-thinking-dot:nth-child(3) { animation-delay: 0.3s; }
+
+/* ─── Welcome Quick Actions ────────────────────────────────────────────── */
+
+.bspk-action-card {
+  background: var(--bspk-surface);
+  border: 1px solid var(--bspk-border);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  text-align: left;
+}
+
+.bspk-action-card:hover {
+  border-color: rgba(45, 212, 191, 0.25);
+  box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.1);
+}
+
+.bspk-action-card:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.bspk-action-card:disabled:hover {
+  border-color: var(--bspk-border);
+  box-shadow: none;
+}
+
+/* ─── Hover Feedback ───────────────────────────────────────────────────── */
+
+.bspk-feedback-hover {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.group:hover .bspk-feedback-hover {
+  opacity: 1;
+}
