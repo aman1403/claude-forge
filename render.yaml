@@ -1,0 +1,30 @@
+# Render Blueprint — deploys the Claude Forge backend as a free web service.
+# https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: claude-forge-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false            # set in the Render dashboard — never committed
+      - key: FORGE_DEMO_MODE
+        value: "1"
+      - key: FORGE_MAX_CONCURRENT
+        value: "2"             # free instances have 512MB RAM; each agent run spawns a CLI subprocess
+      - key: FORGE_CHAT_RATE_LIMIT
+        value: "20"
+      # Optional Postgres (e.g. a free Neon database) — enables sessions,
+      # skills, scheduled agents, memory, and audit.
+      - key: RDS_HOST
+        sync: false
+      - key: RDS_PORT
+        sync: false
+      - key: RDS_DATABASE
+        sync: false
+      - key: RDS_USERNAME
+        sync: false
+      - key: RDS_PASSWORD
+        sync: false

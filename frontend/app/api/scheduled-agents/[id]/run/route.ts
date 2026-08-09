@@ -1,3 +1,6 @@
+// Manual agent runs can take a while — extend the Vercel function window.
+export const maxDuration = 300;
+
 export async function POST(
   _req: Request,
   { params }: { params: Promise<{ id: string }> },

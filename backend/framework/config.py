@@ -42,6 +42,12 @@ class FrameworkConfig:
     permission_mode: str = "bypassPermissions"
     """Claude Agent SDK permission mode."""
 
+    allowed_tools: list[str] = field(default_factory=list)
+    """Tools the agent may use. Empty = SDK default tool set."""
+
+    disallowed_tools: list[str] = field(default_factory=list)
+    """Tools the agent may never use (e.g. ["Bash", "Write"] for a public demo)."""
+
     # --- Multi-tenancy ---
     firm_id: str = "default"
     """Tenant isolation key. All DB queries filter by this value."""

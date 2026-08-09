@@ -183,6 +183,27 @@ my_feature = Feature(
 
 Guide: [docs/framework/features.md](docs/framework/features.md)
 
+## Deployment
+
+The repo ships with everything needed for a free-tier deployment:
+
+- **Backend** — `Dockerfile` (Python 3.12 + Node.js for the Claude Code CLI) and a
+  `render.yaml` blueprint for [Render](https://render.com). Set `ANTHROPIC_API_KEY`
+  in the dashboard; optionally point `RDS_*` at a free
+  [Neon](https://neon.tech) Postgres to enable sessions, skills, scheduled agents,
+  memory, and audit.
+- **Frontend** — deploy `frontend/` to [Vercel](https://vercel.com) with
+  `BACKEND_URL` pointing at the backend.
+
+Hardening for public demos (all env-driven, see `backend/main.py`):
+
+| Env var | Effect |
+|---------|--------|
+| `FORGE_DEMO_MODE=1` | Disables shell/file tools and the custom-tool executor; rate-limits `/chat` per IP |
+| `FORGE_CHAT_RATE_LIMIT=20` | Requests per IP per hour in demo mode (default 20) |
+| `FORGE_MAX_CONCURRENT=2` | Caps concurrent agent subprocesses (default 5) |
+| `FORGE_FEATURES=integrations,feedback` | Trims enabled features (e.g. on a DB-less host) |
+
 ## Testing
 
 ```bash
