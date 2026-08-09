@@ -16,8 +16,11 @@ services:
         value: "2"             # free instances have 512MB RAM; each agent run spawns a CLI subprocess
       - key: FORGE_CHAT_RATE_LIMIT
         value: "20"
+      - key: FORGE_FEATURES
+        value: "integrations,feedback"   # no-DB default; remove this key after adding RDS_* below
       # Optional Postgres (e.g. a free Neon database) — enables sessions,
-      # skills, scheduled agents, memory, and audit.
+      # skills, scheduled agents, memory, and audit. After filling these in,
+      # delete the FORGE_FEATURES key above so the DB-backed features turn on.
       - key: RDS_HOST
         sync: false
       - key: RDS_PORT
