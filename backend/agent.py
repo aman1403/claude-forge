@@ -23,7 +23,8 @@ from backend.hooks.audit_hook import audit_pre_tool_hook, audit_post_tool_hook
 # Per-session concurrency: each session_id gets its own lock (serializes same-session
 # requests to protect .jsonl files) while different sessions run in parallel.
 # A global semaphore caps total concurrent subprocesses to avoid resource exhaustion.
-MAX_CONCURRENT = 5
+# Overridable via env for small hosts (e.g. FORGE_MAX_CONCURRENT=2 on a 512MB dyno).
+MAX_CONCURRENT = int(os.environ.get("FORGE_MAX_CONCURRENT", "5"))
 _semaphore = asyncio.Semaphore(MAX_CONCURRENT)
 _session_clients: dict[str, ClaudeSDKClient] = {}
 _session_task_ids: dict[str, set[str]] = {}
@@ -173,6 +174,8 @@ async def _get_options() -> ClaudeAgentOptions:
     return ClaudeAgentOptions(
         system_prompt=system_prompt,
         permission_mode=cfg.permission_mode,
+        allowed_tools=list(cfg.allowed_tools),
+        disallowed_tools=list(cfg.disallowed_tools),
         env=env,
         mcp_servers=_build_mcp_servers(),
         agents=_get_subagents(),

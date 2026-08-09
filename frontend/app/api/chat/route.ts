@@ -1,6 +1,9 @@
 import { writeFile, mkdir } from "fs/promises";
 import { join } from "path";
 
+// Agent runs stream for minutes — keep the Vercel function alive that long.
+export const maxDuration = 300;
+
 const UPLOAD_DIR = process.env.UPLOAD_DIR || join(process.cwd(), "..", "uploads");
 
 export async function POST(req: Request) {

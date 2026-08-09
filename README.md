@@ -10,7 +10,7 @@ Build AI agent applications with the [Claude Agent SDK](https://pypi.org/project
 - **Plugin system**: add your own tools, routes, and sidebar tabs as `Feature` dataclasses
 - **Config-driven**: branding, sidebar tabs, quick actions, features — all from one `FrameworkConfig`
 - **Multi-tenant**: `firm_id` isolation across all database queries
-- **240 tests** across unit, DB, API, framework, contract, and frontend layers
+- **229 tests** across unit, DB, API, framework, contract, and frontend layers
 
 ## Quick Start
 
@@ -125,7 +125,7 @@ claude-forge/
 │
 ├── frontend/                     # Next.js chat UI (config-driven)
 ├── examples/hello_world/         # Minimal example (~30 lines)
-├── tests/                        # 240 tests across 6 layers
+├── tests/                        # 229 tests across 6 layers
 └── docs/framework/               # Configuration reference, feature guide
 ```
 
@@ -183,6 +183,27 @@ my_feature = Feature(
 
 Guide: [docs/framework/features.md](docs/framework/features.md)
 
+## Deployment
+
+The repo ships with everything needed for a free-tier deployment:
+
+- **Backend** — `Dockerfile` (Python 3.12 + Node.js for the Claude Code CLI) and a
+  `render.yaml` blueprint for [Render](https://render.com). Set `ANTHROPIC_API_KEY`
+  in the dashboard; optionally point `RDS_*` at a free
+  [Neon](https://neon.tech) Postgres to enable sessions, skills, scheduled agents,
+  memory, and audit.
+- **Frontend** — deploy `frontend/` to [Vercel](https://vercel.com) with
+  `BACKEND_URL` pointing at the backend.
+
+Hardening for public demos (all env-driven, see `backend/main.py`):
+
+| Env var | Effect |
+|---------|--------|
+| `FORGE_DEMO_MODE=1` | Disables shell/file tools and the custom-tool executor; rate-limits `/chat` per IP |
+| `FORGE_CHAT_RATE_LIMIT=20` | Requests per IP per hour in demo mode (default 20) |
+| `FORGE_MAX_CONCURRENT=2` | Caps concurrent agent subprocesses (default 5) |
+| `FORGE_FEATURES=integrations,feedback` | Trims enabled features (e.g. on a DB-less host) |
+
 ## Testing
 
 ```bash
@@ -203,7 +224,7 @@ make test-frontend   # Vitest component tests
 | Frontend | Next.js 16 + React 19 + [Vercel AI SDK](https://ai-sdk.dev/) |
 | Database | PostgreSQL via asyncpg (optional) |
 | Streaming | SSE — Vercel AI SDK UI Message Stream Protocol v1 |
-| Testing | pytest (204 backend) + vitest (36 frontend) |
+| Testing | pytest (194 backend) + vitest (35 frontend) |
 
 ## License
 
