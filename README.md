@@ -2,6 +2,8 @@
 
 Build AI agent applications with the [Claude Agent SDK](https://pypi.org/project/claude-agent-sdk/). Get a production-ready backend + frontend in minutes — memory, skills, scheduled agents, deck generation, and more out of the box.
 
+**🚀 Live demo:** [claude-forge-aman1403s-projects.vercel.app](https://claude-forge-aman1403s-projects.vercel.app) — Next.js frontend on Vercel, FastAPI backend on Render (demo-hardened: tool allow-list + per-IP rate limiting).
+
 ## What You Get
 
 - **FastAPI backend** with SSE streaming (Vercel AI SDK compatible)
