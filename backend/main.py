@@ -65,6 +65,22 @@ if _DEMO_MODE and "custom_tools" in _enabled:
     # Custom tools execute agent-written Python — keep that off on a public host.
     _enabled.remove("custom_tools")
 
+# Demo-mode tool policy. The allow-list is the real protection: the Claude
+# Agent SDK enforces `allowed_tools` at execution time, so any tool call outside
+# this set is denied — including calls made by a subagent, which inherits the
+# parent's restrictions. Verified empirically: a Workflow-spawned subagent's
+# attempt to run a shell/command tool is denied. Only the two safe framework MCP
+# servers are permitted; `deck-gen` needs no database and produces a visible
+# artifact, which makes for a useful trace without a data backend.
+_DEMO_ALLOWED_TOOLS = ["mcp__deck-gen", "mcp__memory"]
+# Deny-list is belt-and-suspenders: it stops shell/file/orchestration tools from
+# even launching (saving tokens), on top of the allow-list denying execution.
+_DEMO_DISALLOWED_TOOLS = [
+    "Bash", "BashOutput", "KillShell", "Read", "Write", "Edit", "NotebookEdit",
+    "Glob", "Grep", "WebFetch", "WebSearch", "Agent", "Task", "Workflow",
+    "Monitor",
+]
+
 config = FrameworkConfig(
     app_name="Claude Forge",
     brand_name="Forge",
@@ -78,11 +94,8 @@ config = FrameworkConfig(
     db_dsn=_DSN,
     scheduler_enabled=_DSN is not None,
     features=_enabled,
-    disallowed_tools=(
-        ["Bash", "Read", "Write", "Edit", "NotebookEdit", "Glob", "Grep", "WebFetch"]
-        if _DEMO_MODE
-        else []
-    ),
+    allowed_tools=_DEMO_ALLOWED_TOOLS if _DEMO_MODE else [],
+    disallowed_tools=_DEMO_DISALLOWED_TOOLS if _DEMO_MODE else [],
     sidebar_tabs=[
         {"key": "chats", "label": "Chats", "icon": "chat"},
         {"key": "skills", "label": "Skills", "icon": "star"},
@@ -106,7 +119,11 @@ config = FrameworkConfig(
     ],
 )
 
-app = create_app(config, features=[
+# The MCP server for every feature object here is registered with the agent,
+# independent of the `features` route list above. In demo mode we drop
+# custom_tools entirely so its `tool-creator` server (which executes
+# agent-authored Python) is never even registered.
+_features = [
     sessions_feature,
     memory_feature,
     skills_feature,
@@ -116,7 +133,11 @@ app = create_app(config, features=[
     integrations_feature,
     feedback_feature,
     audit_feature,
-])
+]
+if _DEMO_MODE:
+    _features = [f for f in _features if f is not custom_tools_feature]
+
+app = create_app(config, features=_features)
 
 
 # ---------------------------------------------------------------------------
